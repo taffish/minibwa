@@ -4,15 +4,19 @@ Minibwa indexes a FASTA reference and maps short or accurate long reads from FAS
 
 > If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-**TAFFISH Tool** · `minibwa` · `0.7-r1` · [Upstream](https://github.com/lh3/minibwa/releases/tag/v0.7) · [TAFFISH Hub](https://taffish.github.io/en/browse/)
+**TAFFISH Tool** · `minibwa` · `0.7-r1` · [Upstream](https://github.com/lh3/minibwa/releases/tag/v0.7) · [TAFFISH Hub](https://taffish.github.io/en/apps/minibwa/0.7-r1/)
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## What's Included
+
+Minibwa 0.7 reports `0.7-r421` and provides `minibwa` with indexing and alignment subcommands. Its `mem` mode silently ignores some options, and a successful exit can leave partial indexes or truncated output. Use fresh filenames and check the resulting files.
 
 ## Installation
 
 [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare Docker, Podman or Apptainer. This package was tested with TAFFISH 0.13.0. Linux amd64 requires SSE4.2 and POPCNT; Linux arm64 uses NEON. See [tested combinations](#technical-details).
 
-Once indexed, install this release for your account:
+Install this release for your account.
 
 ```sh
 taf update
@@ -67,7 +71,7 @@ taf-minibwa-v0.7-r1 minibwa map --help
 
 The launcher reports `0.7-r1`; the native program reports `0.7-r421` (upstream revision 421). The last two commands show the native command list and mapping options.
 
-See the [terminal guide](docs/help.md) and the [versioned manual](https://github.com/lh3/minibwa/blob/v0.7/minibwa.1). Once indexed, look up `minibwa` on [TAFFISH Hub](https://taffish.github.io/en/browse/).
+See the [terminal guide](docs/help.md) and the [versioned manual](https://github.com/lh3/minibwa/blob/v0.7/minibwa.1). Look up `minibwa` on [TAFFISH Hub](https://taffish.github.io/en/apps/minibwa/0.7-r1/).
 
 ## Inputs and Outputs
 
