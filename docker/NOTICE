@@ -1,0 +1,38 @@
+Minibwa v0.7 (0.7-r421)
+https://github.com/lh3/minibwa/releases/tag/v0.7
+Source commit d6d9f87d300908622306382cbe17d5ffd2879d2f
+Li H, Homer N. Fast genomic read alignment with minibwa.
+Bioinformatics (2026). https://doi.org/10.1093/bioinformatics/btag856
+
+The TAFFISH packaging is licensed under Apache-2.0. The upstream Minibwa
+project is MIT licensed, with separate grants for bundled code. The
+unmodified default build links bwtgen.c (GPL-2.0-or-later) and libsais
+(Apache-2.0). This combined executable is distributed under GNU GPL
+version 3, using the later-version option. It comes without warranty.
+See GPL-3 and the individual notices distributed alongside this file.
+
+The same image supplies the corresponding source at no extra charge in
+/usr/local/share/doc/minibwa/source.tar.gz and the Dockerfile in this
+directory. The archive preserves upstream code, the original Makefile,
+headers and notices without edits. It omits upstream test data. Extract
+the archive in a writable directory with tar -xzf source.tar.gz. Enter
+minibwa-0.7 and run make with GCC, GNU Make, libc development files,
+OpenMP and zlib development files installed on Linux amd64 or arm64.
+Install the resulting minibwa on PATH. No source changes were made by
+TAFFISH. The upstream author's component modifications remain in place.
+
+Minibwa             Dana-Farber Cancer Institute, MIT (LICENSE.txt)
+libsais             Ilya Grebnov, Apache-2.0 (Apache-2.0 and libsais*.{c,h})
+mimalloc            Microsoft Corporation / Microsoft Research, Daan Leijen,
+                    MIT. Copyright (c) 2018-2026. See LICENSE.txt for the
+                    permission and warranty terms and mimalloc/ for credits.
+kseq.h, ksort.h     Attractive Chaos, MIT (see their original notices)
+QSufSort.c/.h       From qsufsort.c by N. Jesper Larsson, modified by
+                    Wong Chi-Kwong in 2004. See the original terms and
+                    change history in QSufSort.c and QSufSort.h.
+bwtgen.c            Wong Chi Kwong, GPL-2.0-or-later (see original notice)
+
+All component notices, including the Windows-only portion of kommon.c
+credited to SRA, Inc. and SKC, Inc., remain in the corresponding source.
+The distribution's system libraries retain their respective licenses
+under /usr/share/doc and /usr/share/common-licenses.

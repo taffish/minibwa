@@ -1,0 +1,50 @@
+[package]
+name = "minibwa"
+kind = "tool"
+version = "0.7"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/minibwa"
+
+[command]
+name = "taf-minibwa"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/minibwa:0.7-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["genomics", "alignment", "sequence-alignment", "short-read-alignment"]
+keywords = ["minibwa", "read-mapping", "indexing", "fasta", "fastq", "sam", "paf"]
+description = "Index a reference and align short or accurate long reads with Minibwa."
+
+[upstream]
+name = "Minibwa"
+type = "github"
+repo = "lh3/minibwa"
+homepage = "https://github.com/lh3/minibwa"
+release_url = "https://github.com/lh3/minibwa/releases/tag/v0.7"
+downloads = "https://github.com/lh3/minibwa/releases/download/v0.7/minibwa-0.7.tar.bz2"
+version = "0.7"
+commit = "d6d9f87d300908622306382cbe17d5ffd2879d2f"
+license = "MIT with bundled components (default combined executable under GPL-3.0)"
+citation = "Li H, Homer N. Fast genomic read alignment with minibwa. Bioinformatics. 2026."
+doi = "10.1093/bioinformatics/btag856"
+pmid = "43076048"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 60
+exist = ["minibwa"]
+test = ["set -eu; test \"$(minibwa version)\" = 0.7-r421; minibwa --help | grep -F 'Usage: minibwa <command>'; minibwa genraw --help | grep -F 'Usage: minibwa genraw'; minibwa map --help | grep -F 'Usage: minibwa map'", "set -eu; d=$(mktemp -d /tmp/taf-minibwa.XXXXXXXX); trap 'rm -rf \"$d\"' EXIT; cd \"$d\"; printf '>box\\nACGTACGTACGTACGTACGTACGTACGTACGT\\n' > in.fa; printf '>q\\nACGT\\n' > q.fa; minibwa index -t1 in.fa toy; test -s toy.l2b; test -s toy.mbw; minibwa getref toy.l2b > roundtrip.fa; cmp in.fa roundtrip.fa; minibwa map -t1 toy q.fa > out.sam; awk -F '\\t' '$1==\"@SQ\" && $2==\"SN:box\" && $3==\"LN:32\"{s++} $1==\"q\" && NF>=11 && $10==\"ACGT\"{n++} END{exit !(s==1 && n==1)}' out.sam"]

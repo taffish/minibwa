@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/minibwa:0.7-r1>
+minibwa ::*ARGV*::
