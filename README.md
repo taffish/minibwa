@@ -8,7 +8,7 @@ Minibwa is developed by the [Minibwa project](https://github.com/lh3/minibwa/rel
 
 **TAFFISH Tool** · `minibwa` · `0.7-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/minibwa/0.7-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/minibwa/0.7-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/minibwa) and [GHCR](https://github.com/taffish/minibwa/pkgs/container/minibwa).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
